@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "project": {
+    "key": "wms",
+    "name": "WMS"
+  },
+  "board": {
+    "connector": "files",
+    "files": {
+      "dir": "board"
+    }
+  },
+  "stages": {
+    "used": [
+      "backlog",
+      "sprint",
+      "en_desarrollo",
+      "por_probar",
+      "pruebas_erroneas",
+      "pruebas_ok",
+      "liberado",
+      "archivado"
+    ]
+  },
+  "branches": {
+    "main": "main",
+    "integration": "develop"
+  },
+  "environments": {
+    "test": null,
+    "production": null
+  },
+  "release": {
+    "delete_merged_branches": false,
+    "version_mode": "unified",
+    "tag_prefix": "v"
+  }
+}
