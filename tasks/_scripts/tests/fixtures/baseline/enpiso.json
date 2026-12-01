@@ -1,0 +1,179 @@
+{
+  "_synthetic": true,
+  "_comment": "Modelo sintético de la configuración de enpiso (sin acceso a la real); reemplazar por copia real. Sin secretos.",
+  "admin_api": {
+    "_comment": "Admin de Kreanet que aloja el Kanban de Factory (board 2). Mismo contrato de API que el de ONCE, ids distintos. El token del bot va solo en config.local.json (nunca versionado).",
+    "base_url": "https://admin.enpiso.example.invalid/api/v1",
+    "token": "<redacted>"
+  },
+  "board_id": 5,
+  "developer": {
+    "_comment": "Identidad del desarrollador de ESTA máquina. Con filter_by_assignee=true, el barrido solo gestiona tarjetas cuyo assignees incluya user_id (además de cumplir la regla de entrada normal) — evita que dos máquinas corriendo el orquestador en paralelo choquen sobre la misma tarjeta. Tarjetas sin ningún assignee se ignoran (esperan a que un humano las asigne), no las toma la primera máquina que pase. Cada máquina tiene su propio config.local.json (fuera de git) con su propio user_id.",
+    "user_id": 51,
+    "name": "<redacted>",
+    "filter_by_assignee": false
+  },
+  "columns": {
+    "_comment": 101,
+    "backlog": 102,
+    "sprint": 103,
+    "en_desarrollo": 104,
+    "por_probar": 105,
+    "pruebas_erroneas": 106,
+    "pruebas_ok": 107,
+    "liberado": 108,
+    "archivado": null
+  },
+  "tags": {
+    "_comment": 121,
+    "ia": 122,
+    "incompleto": 123,
+    "analisis": 124,
+    "release": 125,
+    "error": 126,
+    "bloqueo": 127,
+    "auditoria": null
+  },
+  "_agent_model_comment": "Modelo de TODOS los subagentes y de las sesiones de run_queue.py (DEC-008: ninguna tarea corre con Opus). Único sitio donde se escribe el nombre: el hook tasks/_scripts/require_agent_model.py, run_queue.py, el frontmatter de workspace/.claude/agents (python3 tasks/_scripts/agent_model.py sync) y los docs lo leen de aquí. Alias válido para Agent: sonnet | opus | haiku | fable.",
+  "agent_model": "sonnet",
+  "develop_branch": "develop",
+  "plan_review": {
+    "_comment": "Auditoría automática de plan (Gate 1) — un subagente independiente revisa el plan recién escrito (cobertura del requerimiento, conflicto funcional, desalineación de tareas/convenciones) DESPUÉS de poner el tag de análisis (el tag es checkpoint). El auditor lee los documentos adjuntos solo como texto, nunca renderizando PDFs; en intentos >1 audita solo el delta corregido. Nunca reemplaza la aprobación humana del plan. Apagado por defecto en esta plantilla — activar (enabled=true) cuando el flujo base ya esté probado y quieras el gate extra.",
+    "flags": {
+      "enabled": false
+    },
+    "max_attempts": 1
+  },
+  "sprint_audit": {
+    "_comment": "Auditoría automática de entrega (Gate 2) — un subagente independiente revisa, con el worktree todavía abierto, que el código/pruebas reales cumplan los criterios de aceptación del plan y sus tareas, ANTES de cerrar el worktree y generar los documentos de QA. Si tras agotar max_attempts quedan observaciones, se pone el tag auditoria (tags.auditoria) y un hilo '### AUDITORIA-PENDIENTE #<n>' por hallazgo — no bloquea el cierre del sprint. Apagado por defecto.",
+    "flags": {
+      "enabled": false
+    },
+    "max_attempts": 1
+  },
+  "backlog_analysis": {
+    "_comment": "Tope de redacciones de plan NUEVAS por barrido en Backlog (las tarjetas más antiguas primero; el resto queda anotado en el reporte para el siguiente barrido). Reanudar/completar/tagear planes ya escritos no cuenta contra el tope.",
+    "max_cards_per_sweep": 3
+  },
+  "qa_docs": {
+    "_comment": "Documentos de QA que se adjuntan a la tarjeta al cerrar un Sprint. generate_technical_doc controla el documento técnico (QA_TECNICO, pensado para el propio desarrollador); casi siempre alcanza con el QA Consultor (no técnico, para quien prueba el negocio). qa_consultor_format='excel' genera un Excel editable de 2 hojas (resumen + tabla de pruebas con dropdown OK/Falla/N/A) vía qa_md_to_xlsx.py; 'pdf' usa el camino más simple (plan_to_pdf.py) si todavía no quieres montar el pipeline de Excel.",
+    "flags": {
+      "generate_technical_doc": false,
+      "attach_approved_plan_pdf": false,
+      "qa_consultor_format": "excel",
+      "generate_qa_consultor": true
+    }
+  },
+  "card_process_times": {
+    "_comment": "Estimación de tiempos de la tarjeta (tabla '## Estimación de tiempos' en el .md del plan + horas por proceso guardadas en la tarjeta vía card-times, si el admin de este proyecto expone un endpoint equivalente). Apagado por defecto — actívalo solo si tu admin tiene ese concepto y quieres que el agente lo calcule y guarde.",
+    "flags": {
+      "enabled": false
+    }
+  },
+  "deploy_pruebas": {
+    "_comment": "Despliegue a pruebas (skill deploy-test). SIN CONFIGURAR en Factory hasta la tarjeta de despliegue a pruebas: sin esta clave (o con remote_path en /opt/REEMPLAZAR) el skill se niega con un mensaje claro. Autenticación por clave SSH, nunca passwords.",
+    "server": {
+      "host": "PEGAR_IP_SERVIDOR_PRUEBAS",
+      "user": "root",
+      "ssh_key": "~/.ssh/id_rsa",
+      "remote_path": "/opt/REEMPLAZAR"
+    },
+    "deployable_repos": {
+      "back": {
+        "server_dir": "enpiso-back",
+        "runtime_source": true
+      },
+      "front": {
+        "server_dir": "enpiso-front",
+        "runtime_source": true
+      }
+    },
+    "excluded_repos": {},
+    "flags": {
+      "require_confirmation": true,
+      "force_with_lease": true,
+      "backup_old_develop": true
+    }
+  },
+  "sprint_execution": {
+    "_comment": "Ejecución de tareas de Sprint en git worktrees dedicados por tarjeta, nunca sobre el checkout compartido de cada repo. Con esto, 2 o más tarjetas en Sprint pueden desarrollarse en paralelo real sin pisarse. flags.enabled es el interruptor real: mientras sea false, los scripts de worktree se niegan a correr — el barrido sigue usando el checkout compartido. Default false a propósito: actívalo solo tras confirmar explícitamente que quieres este modo, no solo por haber leído la propuesta. Tareas con Executor type distinto de 'claude' (ver tasks/_template.md) nunca las ejecuta el agente ni cuentan para el cierre del sprint; si bloquean una tarea claude, la tarjeta se marca con el tag 'bloqueo' hasta que el humano la complete.",
+    "worktree_root": ".dev-wt",
+    "max_parallel_cards": 3,
+    "flags": {
+      "enabled": false
+    }
+  },
+  "test_suite": {
+    "_comment": "DEC-005: toda corrida de pruebas pasa por .claude/skills/kanban-orchestrator/scripts/suite_runner.py — nunca 'npm test'/'npx jest'/'npx vitest' directo desde el flujo de orquestación. Por tarjeta (Sprint, hilos de error/auditoría, defectos de Pruebas Erróneas) solo pruebas dirigidas (--mode targeted); la suite completa (--mode full) corre una sola vez, antes de publicar (/deploy-test Fase 2c y el camino automático 'Por Probar' del orquestador). El candado global (lock_file) reemplaza la serialización manual entre tarjetas que compartían repo.",
+    "lock_file": ".dev-wt/.locks/heavy-tests.lock",
+    "worktree_root": ".dev-wt/.suite",
+    "timeout_minutes": {
+      "back": 20,
+      "front": 20
+    },
+    "min_available_mb": 1500,
+    "memory_wait_minutes": 5,
+    "docker": {
+      "required_containers": [
+        "enpiso-postgres-1"
+      ]
+    },
+    "maintenance": {
+      "card_id": null,
+      "branch": "fix/mantenimiento-pruebas"
+    }
+  },
+  "sprint_budget": {
+    "_comment": "Guardrail de tiempo/costo de ejecución de Sprint en sesión interactiva. Antes de crear el primer worktree de una tarjeta, si supera size_gate.max_claude_tasks tareas claude o size_gate.max_repos_touched repos, el agente pregunta (solo en sesión interactiva) el modo de ejecución antes de arrancar — en sesión desatendida (loop/cron) nunca pregunta. Superado el gate, cada checkpoint_every_tasks tareas READY FOR REVIEW mide el tiempo real transcurrido y proyecta el de las tareas pendientes.",
+    "size_gate": {
+      "max_claude_tasks": 8,
+      "max_repos_touched": 2
+    },
+    "checkpoint_every_tasks": 2,
+    "session_ceiling_hours": 3.5
+  },
+  "liberar_version": {
+    "_comment": "Liberación de versiones a main. Solo git: merge de ramas + versión unificada + changelog + tag anotado vX.Y.Z + push. NO despliega servidores.",
+    "main_branch": "main",
+    "tag_prefix": "v",
+    "worktree_root": ".release-wt",
+    "releasable_repos": {
+      "back": {
+        "version_files": [
+          "package.json"
+        ],
+        "changelog": "CHANGELOG.md",
+        "version_group": "enpiso"
+      },
+      "front": {
+        "version_files": [
+          "package.json"
+        ],
+        "changelog": "CHANGELOG.md",
+        "version_group": "enpiso"
+      }
+    },
+    "excluded_repos": {},
+    "kanban": {
+      "_comment": "Claves del mapa 'columns' de este mismo archivo. Tras publicar, las tarjetas de las ramas liberadas se renombran con el prefijo de versión y se mueven a la columna liberado.",
+      "pruebas_ok_column": "pruebas_ok",
+      "liberado_column": "liberado",
+      "title_prefix_template": "v{version} - "
+    },
+    "flags": {
+      "require_confirmation": true,
+      "unified_version": true
+    }
+  },
+  "repos": {
+    "_comment": "Repos de enpiso.",
+    "back": {
+      "github": "kreanetdev/enpiso-back",
+      "default_branch": "main"
+    },
+    "front": {
+      "github": "kreanetdev/enpiso-front",
+      "default_branch": "main"
+    }
+  }
+}

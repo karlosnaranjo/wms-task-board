@@ -5,9 +5,28 @@
     "name": "WMS"
   },
   "board": {
-    "connector": "files",
-    "files": {
-      "dir": "board"
+    "connector": "admin",
+    "admin": {
+      "board_id": 4,
+      "columns": {
+        "backlog": 22,
+        "sprint": 23,
+        "en_desarrollo": 24,
+        "por_probar": 25,
+        "pruebas_erroneas": 26,
+        "pruebas_ok": 27,
+        "liberado": 28,
+        "archivado": null
+      },
+      "tags": {
+        "analisis": 38,
+        "auditoria": 39,
+        "bloqueo": 40,
+        "error": 41,
+        "ia": 44,
+        "incompleto": 45,
+        "release": 46
+      }
     }
   },
   "stages": {
@@ -34,5 +53,18 @@
     "delete_merged_branches": false,
     "version_mode": "unified",
     "tag_prefix": "v"
+  },
+  "stack": {
+    "test_command": "tasks/_scripts/{back,front,taskboard}-test.sh",
+    "docs": "CLAUDE.md índice + docs/ por repo",
+    "rules": [
+      "Identificadores de código en inglés (snake_case en SQL, camelCase en TypeScript) con glosario único; textos y docs en español.",
+      "Ningún texto de interfaz literal: todo por clave i18n es/en, y los errores nacen en el backend como código estable con mensaje resuelto.",
+      "Menú y permisos por código (option_code, action_code); todo endpoint nuevo con autenticación y permiso explícitos y entradas validadas (OWASP).",
+      "Las pruebas del back corren contra PostgreSQL real, y todo test destruye lo que crea sin truncados ni borrados masivos.",
+      "Un commit toca un solo repo; cada cambio de comportamiento reescribe el doc afectado del repo.",
+      "`tenant` no se renombra en el código: «operador» o «cliente» cambian solo por clave i18n.",
+      "Un producto solo edita `src/products/index.ts` y lo suyo en `src/products/wms/`; las mejoras de la base llegan con `/sync-base` (derivado de kreanet-base v0.4.0)."
+    ]
   }
 }

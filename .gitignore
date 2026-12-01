@@ -1,4 +1,30 @@
+# Configuración local con credenciales — NUNCA versionar
 config.local.json
+
+# Dependencias node (mermaid-cli para los PDFs) — se reinstalan con npm install
+node_modules/
+
+# Temporales
+*.tmp
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+
+# Worktrees de ejecución (se crean y borran en cada barrido/release/build)
 .dev-wt/
 .release-wt/
-__pycache__/
+
+# Documentos de QA generados — son artefactos derivados de los .md, ya viven como adjuntos
+# en la tarjeta del Kanban. Solo se versiona la fuente editable.
+qa/**/*.pdf
+qa/**/*.xlsx
+
+# Ejecución por cola: estado y logs de las sesiones (derivados)
+tasks/_queues/*.state.json
+tasks/_queues/*.status.json
+tasks/_queues/*.control.json
+tasks/_logs/
+
+# Conector factory: estado local (asignados, archivado, checklists); los archivos son la fuente de verdad
+board-factory/

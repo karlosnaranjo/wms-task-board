@@ -1,7 +1,7 @@
 {
   "_comment": "Plantilla de config.local.json de WMS (el real vive fuera de git y lleva el token). Copiar a config.local.json y completar.",
   "admin_api": {
-    "_comment": "Admin de Kreanet que aloja el Kanban de wms (board 5, \"WMS\"). Mismo contrato de API que el de ONCE y Factory, ids distintos. El token del bot va solo en config.local.json (nunca versionado).",
+    "_comment": "Admin de Kreanet que aloja el Kanban de wms (board 4, \"Kreanet WMS\"). Mismo contrato de API que el de ONCE y Factory, ids distintos. El token del bot va solo en config.local.json (nunca versionado).",
     "base_url": "https://REEMPLAZAR-admin.tudominio.com/api/v1",
     "token": "PEGAR_AQUI_EL_TOKEN_DEL_BOT"
   },
@@ -141,15 +141,15 @@
   },
   "repos": {
     "back": {
-      "github": "REEMPLAZAR/wms-back",
+      "github": "kreanetdev/wms-back",
       "default_branch": "main"
     },
     "front": {
-      "github": "REEMPLAZAR/wms-front",
+      "github": "kreanetdev/wms-front",
       "default_branch": "main"
     },
     "task-board": {
-      "github": "REEMPLAZAR/wms-task-board",
+      "github": "kreanetdev/wms-task-board",
       "default_branch": "main"
     }
   }
