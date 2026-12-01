@@ -7,7 +7,7 @@ propio de este proyecto (un board dedicado a Desarrollo, con sus columnas y tags
 `config.local.json`).
 
 Este repo es hermano de los repos de servicio del proyecto (`back`, `front` —
-ver `REPOS.md`), no vive dentro de ninguno. Repo: `kreanetdev/wms-task-board`; tablero **"WMS"** (`board_id` 5).
+ver `REPOS.md`), no vive dentro de ninguno. Repo: `karlosnaranjo/wms-task-board`; tablero **"WMS 3PL"** (`board_id` 4).
 
 ## Cómo se opera
 

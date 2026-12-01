@@ -141,15 +141,15 @@
   },
   "repos": {
     "back": {
-      "github": "kreanetdev/wms-back",
+      "github": "karlosnaranjo/wms-back",
       "default_branch": "main"
     },
     "front": {
-      "github": "kreanetdev/wms-front",
+      "github": "karlosnaranjo/wms-front",
       "default_branch": "main"
     },
     "task-board": {
-      "github": "kreanetdev/wms-task-board",
+      "github": "karlosnaranjo/wms-task-board",
       "default_branch": "main"
     }
   }

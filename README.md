@@ -11,9 +11,9 @@ Los tres repos son hermanos dentro de una carpeta `wms/` que **no** es un repo g
 
 ```bash
 mkdir wms && cd wms
-git clone git@gh-kreanetdev-wms-back-rw:kreanetdev/wms-back.git back
-git clone git@gh-kreanetdev-wms-front-rw:kreanetdev/wms-front.git front
-git clone git@gh-kreanetdev-wms-task-board-rw:kreanetdev/wms-task-board.git task-board
+git clone git@gh-karlosnaranjo-wms-back-rw:karlosnaranjo/wms-back.git back
+git clone git@gh-karlosnaranjo-wms-front-rw:karlosnaranjo/wms-front.git front
+git clone git@gh-karlosnaranjo-wms-task-board-rw:karlosnaranjo/wms-task-board.git task-board
 cp task-board/CLAUDE.workspace.md CLAUDE.md
 cp task-board/workspace/docker-compose.yml .
 mkdir -p docker && cp task-board/workspace/node-dev.Dockerfile docker/

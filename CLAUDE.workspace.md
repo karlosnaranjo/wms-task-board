@@ -27,9 +27,9 @@ Como la raíz no está versionada, la copia de este archivo que sí viaja en git
 
 | Ruta | Qué es | Dónde está documentado |
 |---|---|---|
-| `back/` | Backend NestJS + TypeORM + PostgreSQL, multi-cliente (base de plataforma + una base física por cliente). Repo `kreanetdev/wms-back`, rama `main`. | [`back/CLAUDE.md`](back/CLAUDE.md) |
-| `front/` | Frontend React + TypeScript (Vite, Tailwind v4, Radix). Repo `kreanetdev/wms-front`, rama `main`. | [`front/CLAUDE.md`](front/CLAUDE.md) |
-| `task-board/` | Repo de **coordinación** (planes, tareas, QA, decisiones, skill `kanban-orchestrator`). Sin código de producto. Repo `kreanetdev/wms-task-board`. | [`task-board/CLAUDE.md`](task-board/CLAUDE.md), [`task-board/REPOS.md`](task-board/REPOS.md) |
+| `back/` | Backend NestJS + TypeORM + PostgreSQL, multi-cliente (base de plataforma + una base física por cliente). Repo `karlosnaranjo/wms-back`, rama `main`. | [`back/CLAUDE.md`](back/CLAUDE.md) |
+| `front/` | Frontend React + TypeScript (Vite, Tailwind v4, Radix). Repo `karlosnaranjo/wms-front`, rama `main`. | [`front/CLAUDE.md`](front/CLAUDE.md) |
+| `task-board/` | Repo de **coordinación** (planes, tareas, QA, decisiones, skill `kanban-orchestrator`). Sin código de producto. Repo `karlosnaranjo/wms-task-board`. | [`task-board/CLAUDE.md`](task-board/CLAUDE.md), [`task-board/REPOS.md`](task-board/REPOS.md) |
 | `context/` | Contexto **no versionado**: `KREANET_BASE.md` (diseño vigente de la base), `KB_EXTENSIONES.md` (qué tocan los productos y qué no), `KB-00-tarjeta.md` (serie de tarjetas KB exportada del tablero 5), `ARQUITECTURA_REACH.md` y `GLOSARIO_INGLES.md` (mapeo único español↔inglés de identificadores). | Los propios archivos |
 | `docker-compose.yml` + `docker/` | Stack local: Postgres + back + front + Mailpit, con los repos montados como bind mount. | Comentarios del compose |
 | `.claude/commands/` | Comandos `/` de Claude Code: `/kanban` (= `kanban-orchestrator`), `/procesar-tarjeta`, `/deploy-test`, `/release-version`. **Enlace simbólico** a `task-board/workspace/.claude/commands/` (fuente versionada). | El `.md` de cada comando |
