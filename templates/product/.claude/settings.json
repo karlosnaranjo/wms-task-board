@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/task-board/tasks/_scripts/require_agent_model.py\"",
+            "timeout": 10,
+            "statusMessage": "Verificando modelo del agente..."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "_comment": "Plantilla: copiar a agent.json y reemplazar los valores de ejemplo. La clave del agente NO va aquí: se lee de la variable FACTORY_AGENT_TOKEN. workspaces: projectId de Factory -> carpeta absoluta y existente del proyecto en esta máquina; runnerFeatures (opcional) = accounts, max-parallel, status según lo que soporte el ejecutor de colas de ese proyecto. pollSeconds, maxConcurrent, stateDir, limits, heavySlots, heavyProcessCodes y defaultModel (modelo de Claude para las conversaciones; por omisión sonnet) son opcionales. sshAllowedFingerprints: huellas SHA256 de las llaves de ~/.ssh que SÍ pueden estar (cualquier otra genera una advertencia al arrancar).",
+  "factoryUrl": "https://factory.example.com",
+  "pollSeconds": 5,
+  "maxConcurrent": 3,
+  "stateDir": "~/.cache/factory-agent",
+  "workspaces": {
+    "PROJECT_ID": {
+      "path": "/home/USUARIO/proyectos/mi-proyecto",
+      "runnerFeatures": ["accounts", "max-parallel", "status"]
+    }
+  },
+  "limits": { "memoryMb": 6144, "cpuPercent": 400, "tasks": 2048 },
+  "defaultModel": "sonnet",
+  "heavySlots": 2,
+  "heavyProcessCodes": ["deploy_to_test", "update_tenant", "qa_with_ai"],
+  "sshAllowedFingerprints": ["SHA256:REEMPLAZAR_CON_LA_HUELLA_DE_LA_LLAVE_DE_PRUEBAS"]
+}

@@ -1,0 +1,22 @@
+# Plantilla de servicio de usuario de systemd para el Agente de Trabajo de Factory.
+# Instalar: cp agent/deploy/factory-agent.service ~/.config/systemd/user/
+#           systemctl --user daemon-reload && systemctl --user enable --now factory-agent
+# Para que siga corriendo sin sesión abierta: loginctl enable-linger $USER
+# Ajusta WorkingDirectory a la carpeta del repo task-board (la que contiene el paquete `agent/`).
+[Unit]
+Description=Agente de Trabajo de Factory
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/task-board
+EnvironmentFile=%h/agent/agent.env
+ExecStart=/usr/bin/python3 -m agent --config %h/agent/agent.json
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=60
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

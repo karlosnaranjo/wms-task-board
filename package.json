@@ -1,0 +1,9 @@
+{
+  "name": "task-board",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tooling del orquestador Kanban (render de diagramas Mermaid para los PDFs de planes/QA)",
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "^11.4.2"
+  }
+}
